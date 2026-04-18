@@ -1,0 +1,181 @@
+{% comment %}
+  Countdown Timer Section - Urgency builder
+{% endcomment %}
+
+{%- style -%}
+  .countdown-section {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    padding: 3rem 2rem;
+    text-align: center;
+    color: #fff;
+  }
+  
+  .countdown-title {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  
+  .countdown-subtitle {
+    font-size: 1.125rem;
+    opacity: 0.85;
+    margin-bottom: 2rem;
+  }
+  
+  .countdown-timer {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  
+  .countdown-item {
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    min-width: 100px;
+  }
+  
+  .countdown-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  
+  .countdown-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-top: 0.5rem;
+  }
+  
+  .countdown-cta {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 1rem 2.5rem;
+    background: #e94560;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+  
+  .countdown-cta:hover {
+    background: #ff6b6b;
+    transform: translateY(-2px);
+  }
+  
+  @media (max-width: 480px) {
+    .countdown-item {
+      padding: 1rem 1.25rem;
+      min-width: 70px;
+    }
+    .countdown-number {
+      font-size: 1.75rem;
+    }
+  }
+{%- endstyle -%}
+
+<section class="countdown-section" data-end="{{ section.settings.end_date }}">
+  <h2 class="countdown-title">{{ section.settings.title | default: 'Limited Time Offer!' }}</h2>
+  <p class="countdown-subtitle">{{ section.settings.subtitle | default: 'Order now before the sale ends' }}</p>
+  
+  <div class="countdown-timer" id="countdown-{{ section.id }}">
+    <div class="countdown-item">
+      <div class="countdown-number" data-days>00</div>
+      <div class="countdown-label">Days</div>
+    </div>
+    <div class="countdown-item">
+      <div class="countdown-number" data-hours>00</div>
+      <div class="countdown-label">Hours</div>
+    </div>
+    <div class="countdown-item">
+      <div class="countdown-number" data-minutes>00</div>
+      <div class="countdown-label">Minutes</div>
+    </div>
+    <div class="countdown-item">
+      <div class="countdown-number" data-seconds>00</div>
+      <div class="countdown-label">Seconds</div>
+    </div>
+  </div>
+  
+  {% if section.settings.cta_text != blank %}
+    <a href="{{ section.settings.cta_link | default: '/collections/all' }}" class="countdown-cta">
+      {{ section.settings.cta_text }}
+    </a>
+  {% endif %}
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const section = document.querySelector('.countdown-section');
+    const endDate = new Date('{{ section.settings.end_date }}').getTime();
+    
+    function update() {
+      const now = Date.now();
+      const diff = endDate - now;
+      
+      if (diff <= 0) {
+        section.innerHTML = '<h2>Offer Ended!</h2>';
+        return;
+      }
+      
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+      
+      section.querySelector('[data-days]').textContent = String(days).padStart(2, '0');
+      section.querySelector('[data-hours]').textContent = String(hours).padStart(2, '0');
+      section.querySelector('[data-minutes]').textContent = String(minutes).padStart(2, '0');
+      section.querySelector('[data-seconds]').textContent = String(seconds).padStart(2, '0');
+    }
+    
+    update();
+    setInterval(update, 1000);
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Countdown Timer",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Limited Time Offer!",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "Order now before the sale ends",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "end_date",
+      "default": "2026-04-25",
+      "label": "End Date"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "default": "Shop Now",
+      "label": "Button Text"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Countdown Timer"
+    }
+  ]
+}
+{% endschema %}

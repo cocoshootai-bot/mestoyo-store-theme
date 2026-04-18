@@ -1,0 +1,99 @@
+{% comment %}
+  Categories Bar Section - Quick category navigation
+{% endcomment %}
+
+{%- style -%}
+  .catbar-section {
+    padding: 1.5rem 0;
+    background: #f8f9fa;
+  }
+  
+  .catbar-grid {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  
+  .catbar-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background: #fff;
+    border-radius: 12px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+    min-width: 100px;
+  }
+  
+  .catbar-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  }
+  
+  .catbar-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .catbar-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  
+  .catbar-count {
+    font-size: 0.75rem;
+    color: #888;
+  }
+{%- endstyle -%}
+
+<section class="catbar-section">
+  <div class="page-width">
+    <div class="catbar-grid">
+      {% for link in linklists[section.settings.linklist].links limit: 6 %}
+        <a href="{{ link.url }}" class="catbar-item">
+          <span class="catbar-icon">{{ link.title | slice: 0, 1 }}</span>
+          <span class="catbar-label">{{ link.title }}</span>
+        </a>
+      {% else %}
+        <a href="/collections/all" class="catbar-item">
+          <span class="catbar-icon">🛍️</span>
+          <span class="catbar-label">All</span>
+        </a>
+        <a href="/collections/new" class="catbar-item">
+          <span class="catbar-icon">✨</span>
+          <span class="catbar-label">New</span>
+        </a>
+        <a href="/collections/bestsellers" class="catbar-item">
+          <span class="catbar-icon">🔥</span>
+          <span class="catbar-label">Best Sellers</span>
+        </a>
+        <a href="/collections/sale" class="catbar-item">
+          <span class="catbar-icon">💰</span>
+          <span class="catbar-label">Sale</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Categories Bar",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "linklist",
+      "label": "Menu"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Categories Bar"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,127 @@
+{% comment %}
+  Product Quick View Section - Quick view modal for products
+{% endcomment %}
+
+{%- style -%}
+  .quick-view-section {
+    padding: 3rem 0;
+  }
+  
+  .quick-view-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  
+  .quick-view-card {
+    background: var(--color-scheme-1-background);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+  
+  .quick-view-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  }
+  
+  .quick-view-image {
+    aspect-ratio: 1;
+    background: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: #ccc;
+  }
+  
+  .quick-view-info {
+    padding: 1rem;
+  }
+  
+  .quick-view-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  
+  .quick-view-price {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #e94560;
+  }
+  
+  .quick-view-btn {
+    width: 100%;
+    padding: 0.75rem;
+    background: #1a1a2e;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 0.75rem;
+    transition: all 0.3s ease;
+  }
+  
+  .quick-view-btn:hover {
+    background: #e94560;
+  }
+  
+  @media (max-width: 768px) {
+    .quick-view-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+{%- endstyle -%}
+
+<section class="quick-view-section">
+  <div class="page-width">
+    <h2 class="section-title">{{ section.settings.title | default: 'Shop Quick' }}</h2>
+    <div class="quick-view-grid">
+      {% for product in collections[section.settings.collection].products limit: 8 %}
+        <div class="quick-view-card">
+          <div class="quick-view-image">
+            {% if product.featured_image %}
+              <img src="{{ product.featured_image | image_url: width: 300 }}" alt="{{ product.title }}" loading="lazy">
+            {% else %}
+              📦
+            {% endif %}
+          </div>
+          <div class="quick-view-info">
+            <h3 class="quick-view-title">{{ product.title }}</h3>
+            <p class="quick-view-price">{{ product.price | money }}</p>
+            <button class="quick-view-btn" onclick="QuickAdd.open({{ product.id }})">
+              Quick Add
+            </button>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Quick View Grid",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Quick Shop",
+      "label": "Title"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Quick View Grid"
+    }
+  ]
+}
+{% endschema %}

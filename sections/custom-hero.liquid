@@ -1,0 +1,169 @@
+{% comment %}
+  Custom Hero Section - Premium, Fast Loading
+{% endcomment %}
+
+{%- style -%}
+  .hero-section {
+    position: relative;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    overflow: hidden;
+  }
+
+  .hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 80%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(102, 126, 234, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 800px;
+    padding: 3rem 2rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+    animation: fadeInUp 0.8s ease-out;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+    animation: fadeInUp 0.8s ease-out 0.2s backwards;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2.5rem;
+    background: #e94560;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.8s ease-out 0.4s backwards;
+  }
+
+  .hero-cta:hover {
+    background: #ff6b6b;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(233, 69, 96, 0.4);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 0.35rem 1rem;
+    background: rgba(233, 69, 96, 0.2);
+    color: #e94560;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    animation: fadeInUp 0.8s ease-out;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero-section {
+      min-height: 60vh;
+    }
+  }
+{%- endstyle -%}
+
+<section class="hero-section">
+  <div class="hero-content">
+    <span class="hero-badge">✨ Premium Quality</span>
+    <h1 class="hero-title">{{ section.settings.hero_title | default: 'Premium Products, Zero Hassle' }}</h1>
+    <p class="hero-subtitle">{{ section.settings.hero_subtitle | default: 'Direct from manufacturers to your door. Quality dropshipping simplified.' }}</p>
+    <a href="{{ section.settings.hero_cta_link | default: '/collections/all' }}" class="hero-cta">
+      {{ section.settings.hero_cta | default: 'Shop Now' }}
+    </a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Custom Hero",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_title",
+      "default": "Premium Products, Zero Hassle",
+      "label": "Hero Title"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_subtitle",
+      "default": "Direct from manufacturers to your door. Quality dropshipping simplified.",
+      "label": "Hero Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "hero_cta",
+      "default": "Shop Now",
+      "label": "Button Text"
+    },
+    {
+      "type": "url",
+      "id": "hero_cta_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "select",
+      "id": "hero_style",
+      "default": "center",
+      "label": "Style",
+      "options": [
+        {"value": "center", "label": "Center"},
+        {"value": "left", "label": "Left"}
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Hero"
+    }
+  ]
+}
+{% endschema %}

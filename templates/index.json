@@ -1,0 +1,104 @@
+{
+  "sections": {
+    "custom_hero": {
+      "type": "custom-hero",
+      "settings": {
+        "hero_title": "Premium Products, Zero Hassle",
+        "hero_subtitle": "Direct from manufacturers to your door. Quality dropshipping simplified.",
+        "hero_cta": "Shop Now",
+        "hero_cta_link": "shopify://collections/all"
+      }
+    },
+    "categories_bar": {
+      "type": "categories-bar",
+      "settings": {}
+    },
+    "features_bar": {
+      "type": "rich-text",
+      "blocks": {
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<div class=\"features-grid\"><div class=\"feature\"><span class=\"feature-icon\">🚚</span><div><strong>Free Shipping</strong><span>On orders $35+</span></div></div><div class=\"feature\"><span class=\"feature-icon\">⚡</span><div><strong>Fast Delivery</strong><span>7-15 days</span></div></div><div class=\"feature\"><span class=\"feature-icon\">🛡️</span><div><strong>Secure Payment</strong><span>100% Secure</span></div></div><div class=\"feature\"><span class=\"feature-icon\">↩️</span><div><strong>Easy Returns</strong><span>30-day returns</span></div></div></div>"
+          }
+        }
+      },
+      "block_order": ["text"],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "full_width": true,
+        "padding_top": 12,
+        "padding_bottom": 12
+      }
+    },
+    "countdown_timer": {
+      "type": "countdown-timer",
+      "settings": {
+        "title": "Flash Sale! 24 Hours Only",
+        "subtitle": "Get 20% off all orders today",
+        "cta_text": "Shop Sale"
+      }
+    },
+    "featured_products": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Trending Now",
+        "heading_size": "h1",
+        "collection": "all",
+        "products_to_show": 6,
+        "columns_desktop": 3,
+        "color_scheme": "scheme-1",
+        "show_view_all": true,
+        "view_all_label": "View All",
+        "swipe_on_mobile": true,
+        "image_ratio": "square",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": true,
+        "columns_mobile": "2",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "quick_view": {
+      "type": "quick-view-grid",
+      "settings": {
+        "title": "Quick Shop"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Stay Updated",
+            "heading_size": "h1"
+          }
+        },
+        "paragraph": {
+          "type": "paragraph",
+          "settings": {
+            "text": "Subscribe to get special offers and exclusive discounts."
+          }
+        }
+      },
+      "block_order": ["heading", "paragraph"],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    }
+  },
+  "order": [
+    "custom_hero",
+    "categories_bar",
+    "features_bar",
+    "countdown_timer",
+    "featured_products",
+    "quick_view",
+    "newsletter"
+  ]
+}
